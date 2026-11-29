@@ -1,0 +1,25 @@
+# Runs on every pull request: the site must pass its checks before it can be merged.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-checks:
+    name: Site checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # Broken links and missing files (case-sensitive, like the live server),
+      # page basics, and JavaScript syntax. Python and Node are preinstalled.
+      - name: Check links, files, page basics and script syntax
+        run: python3 scripts/check_site.py
