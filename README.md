@@ -24,8 +24,10 @@ A static site: plain HTML, CSS and JavaScript, no framework and no build step.
 | `scripts/check_site.py` | The checks CI runs before anything is published |
 | `.github/workflows/` | CI, deployment and release automation |
 
-The page is fully readable with JavaScript turned off, and animation is switched off for
-visitors who ask their system to reduce motion. Every file the site needs is in this
+The site has a light and a dark theme. It follows the visitor's system setting, and a switch
+in the menu lets them pick the other one; both palettes are defined once, at the top of
+`assets/css/site.css`. The page is fully readable with JavaScript turned off, and animation
+is switched off for visitors who ask their system to reduce motion. Every file the site needs is in this
 repository: no third-party requests, no trackers, no analytics.
 
 ## Preview locally
