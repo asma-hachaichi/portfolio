@@ -8,7 +8,9 @@ What it catches, in every HTML page at the repository root:
     not in the repository, including a wrong upper/lower case in the name
     (Windows forgives that, GitHub Pages does not);
   * a link to a "#section" that does not exist on the target page;
-  * a JavaScript file that does not parse.
+  * a JavaScript file that does not parse;
+  * a sitemap.xml that lists a page that does not exist, or that leaves out a
+    page search engines are allowed to index.
 
 Pages built on the redesigned stylesheet (assets/css/site.css) get a second,
 stricter set of checks: language, title, description, exactly one main
@@ -239,6 +241,31 @@ def main() -> int:
                 line = text.count("\n", 0, match.start()) + 1
                 problem(css, line, f'url("{url}") points at "{local[0]}", which is not in the repository')
 
+    # The sitemap must list exactly the pages search engines may index: every
+    # page that is not marked noindex, and nothing that does not exist.
+    sitemap = root / "sitemap.xml"
+    sitemap_urls = 0
+    if sitemap.is_file():
+        text = sitemap.read_text(encoding="utf-8")
+        listed: set[str] = set()
+        for match in re.finditer(r"<loc>\s*([^<\s]+)\s*</loc>", text):
+            url = match.group(1)
+            sitemap_urls += 1
+            line = text.count("\n", 0, match.start()) + 1
+            if not url.startswith(site_url):
+                problem(sitemap, line, f'"{url}" is not under {site_url}')
+                continue
+            path = url[len(site_url):] or "index.html"
+            if not exists_exact_case(root, path):
+                problem(sitemap, line, f'"{url}" points at "{path}", which is not in the repository')
+            listed.add(path)
+        for file, page in pages.items():
+            if page.noindex or file.name == "404.html":
+                if file.name in listed:
+                    problem(sitemap, 1, f"{file.name} is marked noindex (or is the 404 page) but is listed in the sitemap")
+            elif file.name not in listed:
+                problem(sitemap, 1, f"{file.name} can be indexed but is missing from the sitemap; add it, or mark the page noindex")
+
     # JavaScript must at least parse.
     js_files = sorted(set(root.glob("*.js")) | set((root / "assets" / "js").glob("*.js")))
     js_checked = 0
@@ -261,7 +288,7 @@ def main() -> int:
         if in_actions:
             print(f"::error file={file},line={line}::{message}")
 
-    summary = f"{len(html_files)} pages ({strict_pages} with the full checks), {len(css_files)} stylesheets, {js_checked} scripts"
+    summary = f"{len(html_files)} pages ({strict_pages} with the full checks), {len(css_files)} stylesheets, {js_checked} scripts, {sitemap_urls} sitemap entries"
     if problems:
         print(f"\nFAILED: {len(problems)} problem(s) in {summary}.")
         return 1
