@@ -417,24 +417,6 @@
     card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
   }, { passive: true });
 
-  /* Copy buttons on the install commands ---------------------------------- */
-  $$('[data-copy]').forEach(function (btn) {
-    var label = btn.textContent;
-    btn.setAttribute('aria-live', 'polite');
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
-      var done = function () {
-        btn.textContent = 'Copied';
-        btn.classList.add('done');
-        setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      }
-    });
-    if (!(navigator.clipboard && navigator.clipboard.writeText)) btn.hidden = true;
-  });
-
   /* Project pages: open screenshots in a lightbox ------------------------- */
   (function lightbox() {
     var links = $$('.shots a');
