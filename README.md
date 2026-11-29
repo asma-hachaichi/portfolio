@@ -16,6 +16,7 @@ A static site: plain HTML, CSS and JavaScript, no framework and no build step.
 | `code-generator.html`, `shift-manager.html`, `dental-office.html`, `methanization-supervisor.html` | Write-ups of earlier full-stack projects |
 | `eshop.html`, `startup-site.html` | Retired pages; they forward to the home page so old links keep working |
 | `404.html` | Shown by GitHub Pages for unknown addresses |
+| `sitemap.xml` | The pages search engines should index; CI checks it against the pages that exist |
 | `assets/css/site.css` | All styles |
 | `assets/js/site.js` | Progressive enhancement: scroll reveals, the hero animation, the terminal typing effect, the screenshot viewer |
 | `assets/fonts/` | Space Grotesk and JetBrains Mono, with their open-font licences |
@@ -51,7 +52,8 @@ python scripts/check_site.py
 They fail on a link or image that points at a missing file (including a wrong upper/lower
 case, which works on Windows but breaks on the live server), a link to a section that does
 not exist, a page without a title, description or image alt text, anything loaded from
-another website, and JavaScript that does not parse.
+another website, JavaScript that does not parse, and a sitemap that lists a missing page or
+leaves out one that should be indexed.
 
 - **Pull requests** run the same checks (`CI`). `main` is protected: changes arrive through a
   pull request whose checks pass.

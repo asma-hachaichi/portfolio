@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages search engines should index. The two forwarding pages and the
+     404 page are left out on purpose. CI fails if this list and the site's
+     pages drift apart (scripts/check_site.py). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://asma-hachaichi.github.io/portfolio/</loc></url>
+  <url><loc>https://asma-hachaichi.github.io/portfolio/code-generator.html</loc></url>
+  <url><loc>https://asma-hachaichi.github.io/portfolio/shift-manager.html</loc></url>
+  <url><loc>https://asma-hachaichi.github.io/portfolio/dental-office.html</loc></url>
+  <url><loc>https://asma-hachaichi.github.io/portfolio/methanization-supervisor.html</loc></url>
+</urlset>
