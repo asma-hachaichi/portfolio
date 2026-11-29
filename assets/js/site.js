@@ -11,6 +11,70 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  /* Light / dark theme ---------------------------------------------------
+     The page follows the visitor's system setting unless they pick the other
+     theme with the switch. A choice is stored only while it differs from the
+     system setting, so switching back means "follow my system" again. The
+     stored choice is applied before first paint by the inline script in <head>. */
+  (function theme() {
+    var root = document.documentElement;
+    var wantsLight = window.matchMedia('(prefers-color-scheme: light)');
+    var buttons = $$('.theme-toggle');
+    var metas = $$('meta[name="theme-color"]');
+    var BAR = { dark: '#0f0c29', light: '#f6f4fd' }; // browser toolbar colour per theme
+
+    function system() { return wantsLight.matches ? 'light' : 'dark'; }
+    function override() {
+      var value = root.getAttribute('data-theme');
+      return value === 'light' || value === 'dark' ? value : null;
+    }
+    function current() { return override() || system(); }
+    function save(value) {
+      try {
+        if (value) localStorage.setItem('theme', value);
+        else localStorage.removeItem('theme');
+      } catch (e) { /* storage blocked: the choice lasts for this page only */ }
+    }
+    function set(value) {
+      if (value && value !== system()) root.setAttribute('data-theme', value);
+      else { root.removeAttribute('data-theme'); value = null; }
+      save(value);
+      render();
+    }
+    function render() {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+        var label = $('.theme-label', button);
+        if (label) label.textContent = (next === 'light' ? 'Light' : 'Dark') + ' theme';
+      });
+      var forced = override();
+      metas.forEach(function (meta) {
+        var own = /light/.test(meta.getAttribute('media') || '') ? 'light' : 'dark';
+        meta.setAttribute('content', BAR[forced || own]);
+      });
+      document.dispatchEvent(new CustomEvent('themechange'));
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        set(current() === 'dark' ? 'light' : 'dark');
+      });
+    });
+    // The system setting changed (for example at sunset): re-evaluate.
+    var onSystemChange = function () { set(override()); };
+    if (wantsLight.addEventListener) wantsLight.addEventListener('change', onSystemChange);
+    // Another tab of this site changed the theme: follow it.
+    window.addEventListener('storage', function (e) {
+      if (e.key !== 'theme' && e.key !== null) return;
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (err) { /* ignore */ }
+      set(stored === 'light' || stored === 'dark' ? stored : null);
+    });
+
+    set(override()); // drops a stored choice that now equals the system setting
+  })();
+
   /* Mobile navigation ---------------------------------------------------- */
   (function nav() {
     var header = $('#nav');
@@ -181,6 +245,20 @@
     var raf = 0, last = 0, sincePulse = 0;
     var onScreen = true, pointer = null;
 
+    // Colours come from the stylesheet's theme tokens, so the animation
+    // follows the light/dark theme. Re-read whenever the theme changes.
+    var color = {};
+    function readColors() {
+      var style = getComputedStyle(document.documentElement);
+      function token(name, fallback) { return style.getPropertyValue(name).trim() || fallback; }
+      color.line = token('--canvas-line-rgb', '167, 139, 250');
+      color.pointer = token('--canvas-pointer-rgb', '196, 181, 253');
+      color.node = token('--canvas-node-rgb', '196, 181, 253');
+      color.nodeAlpha = parseFloat(token('--canvas-node-alpha', '0.75')) || 0.75;
+      color.pulseCore = token('--canvas-pulse-core-rgb', '237, 233, 254');
+      color.pulse = token('--canvas-pulse-rgb', '167, 139, 250');
+    }
+
     function rand(a, b) { return a + Math.random() * (b - a); }
 
     function makeNode() {
@@ -240,7 +318,7 @@
           dx = n.x - m.x; dy = n.y - m.y;
           d = dx * dx + dy * dy;
           if (d < LINK * LINK) {
-            ctx.strokeStyle = 'rgba(167,139,250,' + (0.26 * (1 - Math.sqrt(d) / LINK)).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(' + color.line + ',' + (0.26 * (1 - Math.sqrt(d) / LINK)).toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
@@ -251,7 +329,7 @@
           dx = n.x - pointer.x; dy = n.y - pointer.y;
           d = Math.sqrt(dx * dx + dy * dy);
           if (d < 190) {
-            ctx.strokeStyle = 'rgba(196,181,253,' + (0.4 * (1 - d / 190)).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(' + color.pointer + ',' + (0.4 * (1 - d / 190)).toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -260,7 +338,7 @@
         }
       }
 
-      ctx.fillStyle = 'rgba(196,181,253,0.75)';
+      ctx.fillStyle = 'rgba(' + color.node + ',' + color.nodeAlpha + ')';
       for (i = 0; i < nodes.length; i++) {
         n = nodes[i];
         ctx.beginPath();
@@ -279,9 +357,9 @@
         var x = p.a.x + (p.b.x - p.a.x) * p.t;
         var y = p.a.y + (p.b.y - p.a.y) * p.t;
         var glow = ctx.createRadialGradient(x, y, 0, x, y, 12);
-        glow.addColorStop(0, 'rgba(237,233,254,0.95)');
-        glow.addColorStop(0.25, 'rgba(167,139,250,0.55)');
-        glow.addColorStop(1, 'rgba(139,92,246,0)');
+        glow.addColorStop(0, 'rgba(' + color.pulseCore + ',0.95)');
+        glow.addColorStop(0.25, 'rgba(' + color.pulse + ',0.55)');
+        glow.addColorStop(1, 'rgba(' + color.pulse + ',0)');
         ctx.fillStyle = glow;
         ctx.beginPath();
         ctx.arc(x, y, 12, 0, 6.2832);
@@ -304,6 +382,8 @@
       else if (!shouldRun && raf) { cancelAnimationFrame(raf); raf = 0; }
     }
 
+    readColors();
+    document.addEventListener('themechange', readColors);
     resize();
     var resizeTimer = 0;
     window.addEventListener('resize', function () {

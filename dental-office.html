@@ -6,7 +6,8 @@
   <title>Dental Office Manager · Earlier work · Asma Hachaichi</title>
   <meta name="description" content="A practice-management application for pediatric dental clinics: patient records, examinations, appointments and payments.">
   <meta name="author" content="Asma Hachaichi">
-  <meta name="theme-color" content="#0f0c29">
+  <meta name="theme-color" content="#0f0c29" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f4fd" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://asma-hachaichi.github.io/portfolio/dental-office.html">
 
   <meta property="og:type" content="article">
@@ -21,7 +22,7 @@
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__site)document.documentElement.classList.remove('js')},3000);</script>
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}setTimeout(function(){if(!window.__site)d.classList.remove('js')},3000)})();</script>
 
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,6 +54,13 @@
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#earlier" aria-current="true">Earlier work</a></li>
         <li><a class="nav-cta" href="index.html#contact">Contact</a></li>
+        <li class="nav-theme">
+          <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg>
+            <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg>
+            <span class="theme-label">Light theme</span>
+          </button>
+        </li>
       </ul>
     </nav>
   </div>
