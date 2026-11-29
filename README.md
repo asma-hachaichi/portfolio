@@ -1,50 +1,73 @@
-# My Portfolio
+# Asma Hachaichi · portfolio
 
-Welcome to my portfolio! Here, you'll find a showcase of some of my notable projects and a glimpse into my skills and expertise in web development and design. Feel free to explore each project below, watch the video demos, and check out the accompanying screenshots.
+The source of my personal site: **https://asma-hachaichi.github.io/portfolio/**
 
-## Projects
+AI Engineer · Agentic Systems · MCP. The site presents my work on AI agents, Model Context
+Protocol servers and LLM evaluation, with [datalint-mcp](https://github.com/asma-hachaichi/datalint-mcp)
+as the flagship project.
 
-### 1. Code Generator
+## How it is built
 
-Description: A powerful code generator that simplifies development tasks.
+A static site: plain HTML, CSS and JavaScript, no framework and no build step.
 
-### 2. Shift Manager
+| Path | What it is |
+|---|---|
+| `index.html` | The home page: hero, datalint-mcp, what I do, selected work, toolkit, about, earlier work, contact |
+| `code-generator.html`, `shift-manager.html`, `dental-office.html`, `methanization-supervisor.html` | Write-ups of earlier full-stack projects |
+| `eshop.html`, `startup-site.html` | Retired pages; they forward to the home page so old links keep working |
+| `404.html` | Shown by GitHub Pages for unknown addresses |
+| `assets/css/site.css` | All styles |
+| `assets/js/site.js` | Progressive enhancement: scroll reveals, the hero animation, the terminal typing effect, the screenshot viewer |
+| `assets/fonts/` | Space Grotesk and JetBrains Mono, with their open-font licences |
+| `assets/img/` | Portrait, thumbnails, favicon and the social preview image |
+| `images/` | Screenshots and demo videos of the earlier projects |
+| `scripts/check_site.py` | The checks CI runs before anything is published |
+| `.github/workflows/` | CI, deployment and release automation |
 
-Description: An application for efficient shift scheduling and management.
+The page is fully readable with JavaScript turned off, and animation is switched off for
+visitors who ask their system to reduce motion. Every file the site needs is in this
+repository: no third-party requests, no trackers, no analytics.
 
-### 3. Dental Office Manager
+## Preview locally
 
-Description: A comprehensive tool for managing dental patient records and appointments.
+From the repository root:
 
-### 4. Website for a Startup
+```powershell
+python -m http.server 8000
+```
 
-Description: A dynamic website that represents the essence of a startup company.
+Then open http://localhost:8000/.
 
-### 5. Static e-shop Template
+## Checks, deployment and releases
 
-Description: A clean and responsive e-shop template perfect for online businesses.
+Run the checks before pushing (needs Python and Node, nothing to install):
 
-### 6. Methanization Station Supervisor
+```powershell
+python scripts/check_site.py
+```
 
-Description: An application for monitoring and supervising a methanization station.
+They fail on a link or image that points at a missing file (including a wrong upper/lower
+case, which works on Windows but breaks on the live server), a link to a section that does
+not exist, a page without a title, description or image alt text, anything loaded from
+another website, and JavaScript that does not parse.
 
-## About Me
+- **Pull requests** run the same checks (`CI`). `main` is protected: changes arrive through a
+  pull request whose checks pass.
+- **Merging to `main`** runs the checks again and, if they pass, publishes the site to GitHub
+  Pages (`Deploy`). If they fail, the previous version stays live.
+- **Releases** are cut by pushing a version tag from `main`; the `Release` workflow publishes
+  a GitHub release with notes generated from the merged pull requests:
 
-I am a passionate web developer with a strong background in both front-end and back-end development. I enjoy creating user-friendly and visually appealing digital solutions that address real-world problems. My dedication to clean code and attention to detail reflect my commitment to delivering high-quality projects.
+```powershell
+git switch main; git pull; git tag v2.1.0; git push origin v2.1.0
+```
 
 ## Contact
 
-Have a project in mind or just want to say hello? Feel free to reach out to me:
-
-**Email:** hchaichiasma@gmail.com
-
-**LinkedIn:** (https://www.linkedin.com/in/asma-hachaichi-4a194916a/)
-
-I'm excited to collaborate on new ventures and discuss how I can help bring your ideas to life!
+- Email: hchaichiasma@gmail.com
+- LinkedIn: https://www.linkedin.com/in/asma-hachaichi-4a194916a/
+- GitHub: https://github.com/asma-hachaichi
 
 ## License
-This project is licensed under the MIT License. See the LICENSE file for more details.
 
----
-
-*Thank you for visiting my portfolio!* 😄
+MIT. See [LICENSE.txt](LICENSE.txt).
