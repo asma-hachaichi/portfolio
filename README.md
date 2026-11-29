@@ -2,9 +2,9 @@
 
 The source of my personal site: **https://asma-hachaichi.github.io/portfolio/**
 
-AI Engineer · Agentic Systems · MCP. The site presents my work on AI agents, Model Context
-Protocol servers and LLM evaluation, with [datalint-mcp](https://github.com/asma-hachaichi/datalint-mcp)
-as the flagship project.
+AI Engineer · Agentic Systems · MCP. The site presents what I do, each with the work that backs
+it up: agentic AI and MCP servers, LLM evaluation, RAG and NLP, data and ML, and full-stack
+delivery.
 
 ## How it is built
 
@@ -12,7 +12,7 @@ A static site: plain HTML, CSS and JavaScript, no framework and no build step.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The home page: hero, datalint-mcp, what I do, selected work, toolkit, about, earlier work, contact |
+| `index.html` | The home page: hero, what I do, selected work, toolkit, about, earlier work, contact |
 | `code-generator.html`, `shift-manager.html`, `dental-office.html`, `methanization-supervisor.html` | Write-ups of earlier full-stack projects |
 | `eshop.html`, `startup-site.html` | Retired pages; they forward to the home page so old links keep working |
 | `404.html` | Shown by GitHub Pages for unknown addresses |
