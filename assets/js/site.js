@@ -11,68 +11,64 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  /* Light / dark theme ---------------------------------------------------
-     The page follows the visitor's system setting unless they pick the other
-     theme with the switch. A choice is stored only while it differs from the
-     system setting, so switching back means "follow my system" again. The
-     stored choice is applied before first paint by the inline script in <head>. */
+  /* Theme: System, Light or Dark ------------------------------------------
+     The page follows the visitor's system setting until they pick Light or
+     Dark with the switch; picking System goes back to following it. Only an
+     explicit Light or Dark is stored, and the inline script in <head> applies
+     it before first paint. */
   (function theme() {
     var root = document.documentElement;
     var wantsLight = window.matchMedia('(prefers-color-scheme: light)');
-    var buttons = $$('.theme-toggle');
+    var options = $$('.theme-switch input');
     var metas = $$('meta[name="theme-color"]');
     var BAR = { dark: '#0f0c29', light: '#f6f4fd' }; // browser toolbar colour per theme
 
-    function system() { return wantsLight.matches ? 'light' : 'dark'; }
-    function override() {
+    function chosen() {
       var value = root.getAttribute('data-theme');
       return value === 'light' || value === 'dark' ? value : null;
     }
-    function current() { return override() || system(); }
     function save(value) {
       try {
         if (value) localStorage.setItem('theme', value);
         else localStorage.removeItem('theme');
       } catch (e) { /* storage blocked: the choice lasts for this page only */ }
     }
-    function set(value) {
-      if (value && value !== system()) root.setAttribute('data-theme', value);
-      else { root.removeAttribute('data-theme'); value = null; }
-      save(value);
+    function apply(value) {
+      if (value === 'light' || value === 'dark') root.setAttribute('data-theme', value);
+      else root.removeAttribute('data-theme');
       render();
     }
     function render() {
-      var next = current() === 'dark' ? 'light' : 'dark';
-      buttons.forEach(function (button) {
-        button.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-        var label = $('.theme-label', button);
-        if (label) label.textContent = (next === 'light' ? 'Light' : 'Dark') + ' theme';
+      var choice = chosen();
+      options.forEach(function (option) {
+        option.checked = option.value === (choice || 'system');
       });
-      var forced = override();
       metas.forEach(function (meta) {
         var own = /light/.test(meta.getAttribute('media') || '') ? 'light' : 'dark';
-        meta.setAttribute('content', BAR[forced || own]);
+        meta.setAttribute('content', BAR[choice || own]);
       });
       document.dispatchEvent(new CustomEvent('themechange'));
     }
 
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        set(current() === 'dark' ? 'light' : 'dark');
+    options.forEach(function (option) {
+      option.addEventListener('change', function () {
+        if (!option.checked) return;
+        apply(option.value);
+        save(chosen());
       });
     });
-    // The system setting changed (for example at sunset): re-evaluate.
-    var onSystemChange = function () { set(override()); };
-    if (wantsLight.addEventListener) wantsLight.addEventListener('change', onSystemChange);
+    // The system setting changed (for example at sunset). The stylesheet has
+    // already followed it if the choice is System; tell the hero animation.
+    if (wantsLight.addEventListener) wantsLight.addEventListener('change', render);
     // Another tab of this site changed the theme: follow it.
     window.addEventListener('storage', function (e) {
       if (e.key !== 'theme' && e.key !== null) return;
       var stored = null;
       try { stored = localStorage.getItem('theme'); } catch (err) { /* ignore */ }
-      set(stored === 'light' || stored === 'dark' ? stored : null);
+      apply(stored);
     });
 
-    set(override()); // drops a stored choice that now equals the system setting
+    render();
   })();
 
   /* Mobile navigation ---------------------------------------------------- */
