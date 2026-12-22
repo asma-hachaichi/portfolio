@@ -264,6 +264,7 @@
             <h4>Where I have done it</h4>
             <ul class="bullets">
               <li>A harness that runs a real model against every tool on every pull request, so a change cannot quietly break how Claude uses it.</li>
+              <li><a href="#toolshift">toolshift</a>, an open-source tool that shows whether a pull request changes which MCP tools a model picks. In its example, shortening one tool description took that tool's pick rate from 30 of 30 to 0 of 30.</li>
               <li>An open eval suite of 8 planted-problem scenarios, each run in its own headless Claude Code session. Latest result: 16 of 16 sessions and 96 of 96 checks passed. <a href="#datalint">See the scenarios</a>.</li>
               <li>Scores come from plain pattern checks and tool-call budgets, not an LLM judge, so they are cheap and repeatable.</li>
             </ul>
@@ -333,22 +334,48 @@
         <p>Open-source work is linked. Private work is described without code or links.</p>
       </div>
 
-      <div class="work-featured">
-        <article class="card" data-reveal>
+      <div class="subhead subhead-first" data-reveal>
+        <h3>MCP and agent tooling</h3>
+        <p>the work closest to what I do now</p>
+      </div>
+
+      <article class="card work-lead" data-reveal>
+        <div>
           <div class="card-top">
             <p class="kicker">Professional work · sales-outreach product</p>
             <span class="tag-private"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private</span>
           </div>
           <h3>MCP server and Claude plugin</h3>
           <p>The Model Context Protocol server for a product where AI agents run email campaigns, built end to end so people can run their whole account from Claude and other AI clients.</p>
+          <div class="chips"><span class="chip">MCP</span><span class="chip">Claude</span><span class="chip">TypeScript</span><span class="chip">Evals</span></div>
+        </div>
+        <div>
+          <p class="result"><b aria-label="More than 30"><span class="grad">30+</span></b><span>agent tools in production: reporting, a review inbox, lead diagnostics, campaign setup and sandboxed rehearsals</span></p>
           <ul class="bullets">
-            <li>30+ agent tools on a shared tool layer</li>
-            <li>AI-client sign-in, redaction and audit logging</li>
-            <li>Model-in-the-loop tool evals</li>
+            <li>AI-client sign-in, redaction and audit logging on a shared tool layer</li>
+            <li>A real model run against every tool on every pull request</li>
             <li>A public Claude plugin and skill</li>
             <li>Salesforce and HubSpot integrations</li>
           </ul>
-          <div class="chips"><span class="chip">MCP</span><span class="chip">Claude</span><span class="chip">TypeScript</span></div>
+        </div>
+      </article>
+
+      <div class="work-featured">
+        <article class="card" id="toolshift" data-reveal>
+          <div class="card-top">
+            <p class="kicker">Open source · CLI · GitHub Action</p>
+            <span class="tag-public">Public</span>
+          </div>
+          <h3><a class="stretch" href="https://github.com/asma-hachaichi/toolshift" rel="noopener">toolshift</a></h3>
+          <p>Shows whether a pull request changes which MCP tools a model picks, before it is merged. Rewording a tool's name or description can quietly change what an agent does while the code compiles and the tests pass.</p>
+          <p class="result"><b aria-label="30 of 30 down to 0 of 30"><span class="grad">30/30 → 0/30</span></b><span>how often Claude picked one tool before and after its description was shortened, in the project's example server</span></p>
+          <ul class="bullets">
+            <li>Runs the same prompts against the tools on the main branch and on the change; the tools themselves are never executed</li>
+            <li>Flags a change only when it is at least 10 points and not noise, and runs more where the result is unclear</li>
+            <li>A GitHub Action comments on each pull request, and the job that runs the pull request's code never holds the model key</li>
+            <li>A skill drafts the first test cases for a server</li>
+          </ul>
+          <div class="chips"><span class="chip">MCP</span><span class="chip">Evals</span><span class="chip">Claude</span><span class="chip">Python</span><span class="chip">GitHub Actions</span></div>
         </article>
 
         <article class="card" id="datalint" data-reveal style="--d:1">
@@ -358,10 +385,10 @@
           </div>
           <h3><a class="stretch" href="https://github.com/asma-hachaichi/datalint-mcp" rel="noopener">datalint-mcp</a></h3>
           <p>An MCP server and Claude Code plugin that lets Claude audit data quality in CSV, TSV, Excel, Parquet and SQLite files.</p>
+          <p class="result"><b aria-label="96 of 96"><span class="grad">96/96</span></b><span>eval checks passed across 16 headless Claude Code sessions, with a real model using the tools</span></p>
           <ul class="bullets">
             <li>10 read-only tools: profiling, missing and disguised-missing values, duplicates, outliers, key checks, orphaned references, personal-data detection</li>
             <li>Personal data never reaches the conversation</li>
-            <li>Model-in-the-loop evals: 16 of 16 sessions and 96 of 96 checks passed</li>
             <li>CI on Python 3.10 to 3.14, automated releases</li>
           </ul>
           <p class="card-links">
@@ -394,8 +421,8 @@
       </div>
 
       <div class="subhead" data-reveal>
-        <h3>More private projects</h3>
-        <p>described only, no source</p>
+        <h3>Multi-agent systems and LLM applications</h3>
+        <p>private: described only, no source</p>
       </div>
       <div class="grid-3">
         <article class="card" data-reveal>
@@ -425,7 +452,7 @@
       </div>
 
       <div class="subhead" data-reveal>
-        <h3>Public repositories</h3>
+        <h3>More on GitHub</h3>
         <a href="https://github.com/asma-hachaichi?tab=repositories" rel="noopener">All repositories on GitHub</a>
       </div>
       <div class="repos" data-reveal>

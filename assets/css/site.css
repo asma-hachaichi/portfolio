@@ -1469,15 +1469,62 @@ kbd {
   gap: 20px;
 }
 
-.work-featured .card {
+.work-featured .card,
+.work-lead {
   padding: clamp(26px, 3.2vw, 38px);
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(var(--glow-rgb), 0.2), transparent 60%),
     var(--card-bg);
 }
 
-.work-featured h3 {
+.work-featured h3,
+.work-lead h3 {
   font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+}
+
+/* The lead project: description on the left, its headline number and evidence on the right. */
+.work-lead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.work-lead .result {
+  margin-top: 0;
+}
+
+/* A project's headline result: one figure and what it measures. */
+.card .result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--violet-rgb), 0.08);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.result b {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.result > span {
+  flex: 1 1 13rem;
+}
+
+.subhead-first {
+  margin-top: 0;
 }
 
 .kicker {
@@ -1936,8 +1983,9 @@ kbd {
 }
 
 @media (max-width: 820px) {
+  .work-lead,
   .stats-3,
-.cap {
+  .cap {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2221,7 +2269,7 @@ kbd {
 
 @media (max-width: 820px) {
   .case-hero-grid,
-.step {
+  .step {
     grid-template-columns: minmax(0, 1fr);
   }
 
