@@ -415,7 +415,7 @@
 
   /* Project pages: open screenshots in a lightbox ------------------------- */
   (function lightbox() {
-    var links = $$('.shots a');
+    var links = $$('.step-shot, .shots a');
     if (!links.length || typeof HTMLDialogElement === 'undefined') return;
 
     var dialog = document.createElement('dialog');
@@ -461,5 +461,44 @@
       if (e.key === 'ArrowRight') show(index + 1);
     });
     dialog.addEventListener('close', function () { links[index].focus(); });
+  })();
+  /* Project pages: play the demo video in a dialog. Without JavaScript the
+     button is a plain link to the video file. ------------------------------ */
+  (function demoVideo() {
+    var triggers = $$('a[data-video]');
+    if (!triggers.length || typeof HTMLDialogElement === 'undefined') return;
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'lightbox';
+    dialog.setAttribute('aria-label', 'Demo video');
+    dialog.innerHTML =
+      '<video controls playsinline preload="none"></video>' +
+      '<div class="lightbox-bar"><span></span><div><button type="button" data-close>Close</button></div></div>';
+    document.body.appendChild(dialog);
+
+    var video = $('video', dialog);
+    var caption = $('.lightbox-bar span', dialog);
+    var opener = null;
+
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        opener = trigger;
+        var src = trigger.getAttribute('href');
+        if (video.getAttribute('src') !== src) video.setAttribute('src', src);
+        caption.textContent = trigger.getAttribute('data-title') || '';
+        dialog.showModal();
+        var playing = video.play();
+        if (playing && playing.catch) playing.catch(function () {});
+      });
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      video.pause();
+      if (opener) opener.focus();
+    });
   })();
 })();
