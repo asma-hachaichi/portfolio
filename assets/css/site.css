@@ -1833,6 +1833,14 @@ kbd {
   padding: 20px 22px 22px;
 }
 
+.early .year {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+}
+
 .early h3 {
   font-size: 1.1rem;
 }
