@@ -71,51 +71,77 @@
 </header>
 
 <main id="main">
-  <div class="wrap page-hero">
-    <a class="crumb" href="index.html#earlier"><svg aria-hidden="true"><use href="#i-back"/></svg>Earlier work</a>
-    <h1><span class="grad">Code Generator</span></h1>
-    <p class="lead">A web application that keeps a library of reusable interface components together with their code, and generates the skeleton of a new screen from them through a simple graphical interface.</p>
-    <p class="lead">The goal was to make writing the code for each screen more reliable and less repetitive.</p>
-    <ul class="chips" aria-label="Technologies">
-      <li class="chip">React</li>
-      <li class="chip">Node.js</li>
-      <li class="chip">Express</li>
-      <li class="chip">PostgreSQL</li>
-    </ul>
-  </div>
+  <section class="case-hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap case-hero-grid">
+      <div>
+        <a class="crumb" href="index.html#earlier"><svg aria-hidden="true"><use href="#i-back"/></svg>Earlier work</a>
+        <p class="eyebrow">Full-stack web application · 2022</p>
+        <h1><span class="grad">Code Generator</span></h1>
+        <p class="tagline">Screen skeletons generated from a library of reusable components.</p>
+        <p class="lead">A web application that keeps a library of reusable interface components together with their code, and generates the skeleton of a new screen from them through a simple graphical interface. The goal was to make writing the code for each screen more reliable and less repetitive.</p>
+        <ul class="chips" aria-label="Technologies">
+          <li class="chip">React</li>
+          <li class="chip">Node.js</li>
+          <li class="chip">Express</li>
+          <li class="chip">PostgreSQL</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="images/code-generator/codegenerator.mp4" data-video data-title="Code Generator: demo video"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>Watch the demo</a>
+          <a class="btn btn-ghost" href="#screens">See how it works</a>
+        </div>
+      </div>
+      <div class="case-stage">
+        <svg class="cover-motif" viewBox="0 0 380 220" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><path d="M64 62 26 100l38 38M118 62l38 38-38 38M102 50 80 150"/><rect x="200" y="24" width="84" height="26" rx="7"/><rect class="fill" x="296" y="24" width="60" height="26" rx="7"/><rect class="fill" x="200" y="62" width="48" height="26" rx="7"/><rect x="260" y="62" width="96" height="26" rx="7"/><rect x="200" y="100" width="156" height="26" rx="7"/><path d="M156 100h30M186 37h14M186 75h14M186 113h14M186 37v76" stroke-dasharray="3 5"/></svg>
+        <div class="win"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/code-generator/edit-comp.PNG" width="1317" height="613" alt="Code Generator: a component&#x27;s code beside its settings" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap steps" id="screens" aria-labelledby="steps-title">
+    <h2 class="sr-only" id="steps-title">How it works</h2>
+
+    <article class="step" data-reveal>
+      <a class="win step-shot" href="images/code-generator/view-comp.PNG" data-caption="Components list"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/code-generator/view-comp.PNG" width="1334" height="583" alt="Code Generator: components list screen" loading="lazy" decoding="async"></a>
+      <div>
+        <span class="step-num">01</span>
+        <h3>A library of reusable components</h3>
+        <p>A searchable, paginated table of components. Each row shows the component&#x27;s type and the file that holds its code.</p>
+      </div>
+    </article>
+
+    <article class="step" data-reveal>
+      <a class="win step-shot" href="images/code-generator/edit-comp.PNG" data-caption="Edit component"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/code-generator/edit-comp.PNG" width="1317" height="613" alt="Code Generator: edit component screen" loading="lazy" decoding="async"></a>
+      <div>
+        <span class="step-num">02</span>
+        <h3>A component and its code, side by side</h3>
+        <p>Each component has a name, a type (input or output) and a representation with a preview of how it looks. Its code sits in an editor beside the form.</p>
+      </div>
+    </article>
+
+    <article class="step" data-reveal>
+      <a class="win step-shot" href="images/code-generator/add-user.PNG" data-caption="Add user"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/code-generator/add-user.PNG" width="1317" height="617" alt="Code Generator: add user screen" loading="lazy" decoding="async"></a>
+      <div>
+        <span class="step-num">03</span>
+        <h3>Accounts for developers and administrators</h3>
+        <p>New users are created as a developer or an administrator, with a department and a position.</p>
+      </div>
+    </article>
+  </section>
 
   <div class="wrap page-body">
-    <div class="frame" data-reveal>
-      <video controls preload="none" playsinline poster="assets/img/thumb-code-generator.jpg" aria-label="Demo video of Code Generator">
-        <source src="images/code-generator/codegenerator.mp4" type="video/mp4">
-        <a href="images/code-generator/codegenerator.mp4">Download the demo video (MP4)</a>
-      </video>
-    </div>
-
-    <h2>Screens</h2>
+    <h2>More screens</h2>
     <div class="shots">
       <figure class="shot" data-reveal style="--d:0">
-        <a href="images/code-generator/view-comp.PNG" data-caption="Components list"><img src="images/code-generator/view-comp.PNG" width="1334" height="583" alt="Code Generator: components list screen" loading="lazy" decoding="async"></a>
-        <figcaption>Components list</figcaption>
-      </figure>
-      <figure class="shot" data-reveal style="--d:1">
-        <a href="images/code-generator/add-comp.PNG" data-caption="Add component"><img src="images/code-generator/add-comp.PNG" width="1326" height="431" alt="Code Generator: add component screen" loading="lazy" decoding="async"></a>
+        <a class="win" href="images/code-generator/add-comp.PNG" data-caption="Add component"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/code-generator/add-comp.PNG" width="1326" height="431" alt="Code Generator: add component screen" loading="lazy" decoding="async"></a>
         <figcaption>Add component</figcaption>
       </figure>
-      <figure class="shot" data-reveal style="--d:2">
-        <a href="images/code-generator/edit-comp.PNG" data-caption="Edit component"><img src="images/code-generator/edit-comp.PNG" width="1317" height="613" alt="Code Generator: edit component screen" loading="lazy" decoding="async"></a>
-        <figcaption>Edit component</figcaption>
-      </figure>
-      <figure class="shot" data-reveal style="--d:0">
-        <a href="images/code-generator/delete-comp.PNG" data-caption="Delete component"><img src="images/code-generator/delete-comp.PNG" width="1318" height="213" alt="Code Generator: delete component screen" loading="lazy" decoding="async"></a>
+      <figure class="shot" data-reveal style="--d:1">
+        <a class="win" href="images/code-generator/delete-comp.PNG" data-caption="Delete component"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/code-generator/delete-comp.PNG" width="1318" height="213" alt="Code Generator: delete component screen" loading="lazy" decoding="async"></a>
         <figcaption>Delete component</figcaption>
       </figure>
-      <figure class="shot" data-reveal style="--d:1">
-        <a href="images/code-generator/add-user.PNG" data-caption="Add user"><img src="images/code-generator/add-user.PNG" width="1317" height="617" alt="Code Generator: add user screen" loading="lazy" decoding="async"></a>
-        <figcaption>Add user</figcaption>
-      </figure>
       <figure class="shot" data-reveal style="--d:2">
-        <a href="images/code-generator/user-profile.png" data-caption="User profile (contact details hidden)"><img src="images/code-generator/user-profile.png" width="1309" height="618" alt="Code Generator: user profile (contact details hidden) screen" loading="lazy" decoding="async"></a>
+        <a class="win" href="images/code-generator/user-profile.png" data-caption="User profile (contact details hidden)"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/code-generator/user-profile.png" width="1309" height="618" alt="Code Generator: user profile (contact details hidden) screen" loading="lazy" decoding="async"></a>
         <figcaption>User profile (contact details hidden)</figcaption>
       </figure>
     </div>
