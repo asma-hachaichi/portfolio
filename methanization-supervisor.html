@@ -71,50 +71,76 @@
 </header>
 
 <main id="main">
-  <div class="wrap page-hero">
-    <a class="crumb" href="index.html#earlier"><svg aria-hidden="true"><use href="#i-back"/></svg>Earlier work</a>
-    <h1><span class="grad">Methanization Station Supervisor</span></h1>
-    <p class="lead">A web interface that monitors and supervises the components of a methanization station, showing the state of each one in real time.</p>
-    <p class="lead">An alarm system raises an alert as soon as something is abnormal, so operators can correct it quickly.</p>
-    <ul class="chips" aria-label="Technologies">
-      <li class="chip">HTML</li>
-      <li class="chip">CSS</li>
-      <li class="chip">JavaScript</li>
-    </ul>
-  </div>
+  <section class="case-hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap case-hero-grid">
+      <div>
+        <a class="crumb" href="index.html#earlier"><svg aria-hidden="true"><use href="#i-back"/></svg>Earlier work</a>
+        <p class="eyebrow">Monitoring interface</p>
+        <h1><span class="grad">Methanization Station Supervisor</span></h1>
+        <p class="tagline">A live view of a methanization station, with an alarm as soon as something is abnormal.</p>
+        <p class="lead">A web interface that monitors and supervises the components of a methanization station, showing the state of each one in real time. An alarm system raises an alert as soon as something is abnormal, so operators can correct it quickly.</p>
+        <ul class="chips" aria-label="Technologies">
+          <li class="chip">HTML</li>
+          <li class="chip">CSS</li>
+          <li class="chip">JavaScript</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="images/methanization-supervisor/jallagaz.mp4" data-video data-title="Methanization Station Supervisor: demo video"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>Watch the demo</a>
+          <a class="btn btn-ghost" href="#screens">See how it works</a>
+        </div>
+      </div>
+      <div class="case-stage">
+        <svg class="cover-motif" viewBox="0 0 380 220" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><path d="M64 62 26 100l38 38M118 62l38 38-38 38M102 50 80 150"/><rect x="200" y="24" width="84" height="26" rx="7"/><rect class="fill" x="296" y="24" width="60" height="26" rx="7"/><rect class="fill" x="200" y="62" width="48" height="26" rx="7"/><rect x="260" y="62" width="96" height="26" rx="7"/><rect x="200" y="100" width="156" height="26" rx="7"/><path d="M156 100h30M186 37h14M186 75h14M186 113h14M186 37v76" stroke-dasharray="3 5"/></svg>
+        <div class="win"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/methanization-supervisor/biogaz.png" width="1858" height="907" alt="Methanization Station Supervisor: the biogas circuit and its controls" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap steps" id="screens" aria-labelledby="steps-title">
+    <h2 class="sr-only" id="steps-title">How it works</h2>
+
+    <article class="step" data-reveal>
+      <a class="win step-shot" href="images/methanization-supervisor/biogaz.png" data-caption="Biogas circuit"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/methanization-supervisor/biogaz.png" width="1858" height="907" alt="Methanization Station Supervisor: biogas circuit screen" loading="lazy" decoding="async"></a>
+      <div>
+        <span class="step-num">01</span>
+        <h3>The biogas circuit at a glance</h3>
+        <p>A diagram of the biogas circuit sits beside a panel showing the on or off state of each level sensor, valve and unit.</p>
+      </div>
+    </article>
+
+    <article class="step" data-reveal>
+      <a class="win step-shot" href="images/methanization-supervisor/alarmes.png" data-caption="Alarms"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/methanization-supervisor/alarmes.png" width="1862" height="925" alt="Methanization Station Supervisor: alarms screen" loading="lazy" decoding="async"></a>
+      <div>
+        <span class="step-num">02</span>
+        <h3>Alarms, each with its state</h3>
+        <p>Ten alarms, from a gas leak to a compressor fault, each shown as normal or in alarm with a plain description.</p>
+      </div>
+    </article>
+
+    <article class="step" data-reveal>
+      <a class="win step-shot" href="images/methanization-supervisor/digesteurs.png" data-caption="Digestion parameters"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/methanization-supervisor/digesteurs.png" width="1862" height="916" alt="Methanization Station Supervisor: digestion parameters screen" loading="lazy" decoding="async"></a>
+      <div>
+        <span class="step-num">03</span>
+        <h3>Digestion parameters for four digesters</h3>
+        <p>Composting, anoxia, methanization and inerting times are shown for each of the four digesters.</p>
+      </div>
+    </article>
+  </section>
 
   <div class="wrap page-body">
-    <div class="frame" data-reveal>
-      <video controls preload="none" playsinline poster="assets/img/thumb-methanization-supervisor.jpg" aria-label="Demo video of Methanization Station Supervisor">
-        <source src="images/methanization-supervisor/jallagaz.mp4" type="video/mp4">
-        <a href="images/methanization-supervisor/jallagaz.mp4">Download the demo video (MP4)</a>
-      </video>
-    </div>
-
-    <h2>Screens</h2>
+    <h2>More screens</h2>
     <div class="shots">
       <figure class="shot" data-reveal style="--d:0">
-        <a href="images/methanization-supervisor/alarmes.png" data-caption="Alarms"><img src="images/methanization-supervisor/alarmes.png" width="1862" height="925" alt="Methanization Station Supervisor: alarms screen" loading="lazy" decoding="async"></a>
-        <figcaption>Alarms</figcaption>
-      </figure>
-      <figure class="shot" data-reveal style="--d:1">
-        <a href="images/methanization-supervisor/biogaz.png" data-caption="Biogas circuit"><img src="images/methanization-supervisor/biogaz.png" width="1858" height="907" alt="Methanization Station Supervisor: biogas circuit screen" loading="lazy" decoding="async"></a>
-        <figcaption>Biogas circuit</figcaption>
-      </figure>
-      <figure class="shot" data-reveal style="--d:2">
-        <a href="images/methanization-supervisor/cycles.png" data-caption="Cycle phases and duration"><img src="images/methanization-supervisor/cycles.png" width="1861" height="918" alt="Methanization Station Supervisor: cycle phases and duration screen" loading="lazy" decoding="async"></a>
+        <a class="win" href="images/methanization-supervisor/cycles.png" data-caption="Cycle phases and duration"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/methanization-supervisor/cycles.png" width="1861" height="918" alt="Methanization Station Supervisor: cycle phases and duration screen" loading="lazy" decoding="async"></a>
         <figcaption>Cycle phases and duration</figcaption>
       </figure>
-      <figure class="shot" data-reveal style="--d:0">
-        <a href="images/methanization-supervisor/digesteurs.png" data-caption="Digestion parameters"><img src="images/methanization-supervisor/digesteurs.png" width="1862" height="916" alt="Methanization Station Supervisor: digestion parameters screen" loading="lazy" decoding="async"></a>
-        <figcaption>Digestion parameters</figcaption>
-      </figure>
       <figure class="shot" data-reveal style="--d:1">
-        <a href="images/methanization-supervisor/soufflage.png" data-caption="Air blowing"><img src="images/methanization-supervisor/soufflage.png" width="1860" height="897" alt="Methanization Station Supervisor: air blowing screen" loading="lazy" decoding="async"></a>
+        <a class="win" href="images/methanization-supervisor/soufflage.png" data-caption="Air blowing"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/methanization-supervisor/soufflage.png" width="1860" height="897" alt="Methanization Station Supervisor: air blowing screen" loading="lazy" decoding="async"></a>
         <figcaption>Air blowing</figcaption>
       </figure>
       <figure class="shot" data-reveal style="--d:2">
-        <a href="images/methanization-supervisor/users.png" data-caption="Users list"><img src="images/methanization-supervisor/users.png" width="1863" height="617" alt="Methanization Station Supervisor: users list screen" loading="lazy" decoding="async"></a>
+        <a class="win" href="images/methanization-supervisor/users.png" data-caption="Users list"><span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/methanization-supervisor/users.png" width="1863" height="617" alt="Methanization Station Supervisor: users list screen" loading="lazy" decoding="async"></a>
         <figcaption>Users list</figcaption>
       </figure>
     </div>
